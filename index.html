@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti 🌷</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #fff5f8, #ffe0e9);
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            text-align: center;
+            width: 100%;
+            max-width: 400px; /* Tarjeta un poco más estrecha para móvil */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 1.6rem;
+            margin: 10px 0;
+        }
+
+        /* Contenedor del ramo: altura ajustada para no pisar el texto */
+        .bouquet-container {
+            width: 100%;
+            height: 380px; /* Reducido de 450px a 380px */
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+        }
+
+        .message {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px 20px;
+            border-radius: 20px;
+            color: #444;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            width: 80%;
+            margin-top: 5px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(214, 51, 132, 0.2);
+            font-size: 18px;
+            z-index: -1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Para ti, mi amorcito</h1>
+        
+        <div class="bouquet-container" id="bouquet"></div>
+
+        <div class="message">
+            <p>Te hice este ramito de tulipanes para ti mi niña preciosa, Te amo mucho. ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        function drawBouquet() {
+            const container = document.getElementById('bouquet');
+            
+            // Colores rosa realistas (Base, Sombra, Brillo)
+            const pinks = [
+                {base: '#ff85a2', dark: '#f75c81', light: '#ffb3c1'},
+                {base: '#f06292', dark: '#d81b60', light: '#f48fb1'},
+                {base: '#ff4081', dark: '#c2185b', light: '#ff80ab'}
+            ];
+
+            const tulips = [
+                { x: 200, y: 70,  p: pinks[0], r: 0,   s: 0.9 },
+                { x: 150, y: 110, p: pinks[1], r: -12, s: 0.85 },
+                { x: 250, y: 110, p: pinks[2], r: 12,  s: 0.85 },
+                { x: 200, y: 170, p: pinks[1], r: 0,   s: 1.0 },
+                { x: 135, y: 210, p: pinks[0], r: -18, s: 0.8 },
+                { x: 265, y: 210, p: pinks[2], r: 18,  s: 0.8 }
+            ];
+
+            let svg = `<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:100%;">
+                <defs>
+                    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="1" />
+                    </filter>
+                </defs>`;
+
+            // 1. Tallos (Conexión precisa)
+            tulips.forEach(t => {
+                svg += `<path d="M200 420 Q ${t.x} 320, ${t.x} ${t.y}" 
+                        stroke="#2d6a4f" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+            });
+
+            // 2. Hojas (Más estilizadas)
+            tulips.forEach(t => {
+                svg += `<path d="M${t.x} ${t.y + 80} Q ${t.x - 30} ${t.y + 40}, ${t.x} ${t.y + 20} Q ${t.x + 10} ${t.y + 50}, ${t.x} ${t.y + 80}" 
+                        fill="#40916c" opacity="0.9"/>`;
+            });
+
+            // 3. Tulipanes (Diseño Realista con capas)
+            tulips.forEach(t => {
+                svg += `
+                <g transform="translate(${t.x},${t.y}) rotate(${t.r}) scale(${t.s})">
+                    <path d="M0 0 C -18 -10 -18 -55 0 -65 C 18 -55 18 -10 0 0" fill="${t.p.dark}"/>
+                    <path d="M-2 -2 C -25 -15 -22 -50 -5 -58 C -12 -35 -8 -15 -2 -2" fill="${t.p.base}"/>
+                    <path d="M2 -2 C 25 -15 22 -50 5 -58 C 12 -35 8 -15 2 -2" fill="${t.p.base}"/>
+                    <path d="M0 0 C -12 -12 -12 -45 0 -52 C 12 -45 12 -12 0 0" fill="${t.p.light}" />
+                </g>`;
+            });
+
+            // 4. Lazo (Más fino para no ocupar tanto espacio)
+            svg += `
+            <g transform="translate(200, 420)">
+                <path d="M-25 -8 Q -45 -25 -15 -25 L 0 -2 L 15 -25 Q 45 -25 25 -8 L 0 5 Z" fill="#ffb3c1" stroke="#ff85a2" stroke-width="1.5"/>
+                <circle cx="0" cy="-2" r="6" fill="#ffc1cc" stroke="#ff85a2" stroke-width="1.5"/>
+                <path d="M-4 4 L -15 25" stroke="#ffb3c1" stroke-width="4" stroke-linecap="round"/>
+                <path d="M4 4 L 15 25" stroke="#ffb3c1" stroke-width="4" stroke-linecap="round"/>
+            </g></svg>`;
+
+            container.innerHTML = svg;
+        }
+
+        drawBouquet();
+
+        // Corazones de fondo
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '🌸';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }, 400);
+    </script>
+</body>
+</html>
